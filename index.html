@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101326">
+  <title>ПЕРЕЗАГРУЗКА | THAILAND 2026</title>
+  <style>
+    :root{--bg:#101326;--panel:#1b2040;--panel2:#252b50;--ink:#f8f4df;--muted:#a9b0d0;--pink:#ff5fa2;--cyan:#52e6dc;--gold:#ffd36a;--line:#424a78}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -10%,#34396c 0%,var(--bg) 58%);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}
+    button{font:inherit;cursor:pointer;color:inherit}.wrap{max-width:760px;margin:auto;padding:20px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:.16em;color:var(--cyan)}.tag{border:1px solid var(--line);border-radius:4px;padding:7px 9px;color:var(--gold);font-size:10px}
+    h1{font-size:clamp(25px,6vw,42px);line-height:1.05;margin:18px 0 6px;text-shadow:3px 3px 0 #673c83}.sub{color:var(--muted);font-size:11px;letter-spacing:.08em}
+    .status{display:flex;gap:8px;align-items:center;margin:22px 0 14px}.dot{width:8px;height:8px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.status span{font-size:10px;color:var(--muted)}
+    .players{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.player{background:linear-gradient(180deg,#272e59,#191e3b);border:1px solid var(--line);padding:12px 8px;border-radius:7px;text-align:center;position:relative}.player.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 18px #52e6dc30}.avatar{font-size:26px;display:block;margin-bottom:5px;filter:drop-shadow(2px 2px 0 #000)}.pname{font-weight:bold;font-size:12px}.score{color:var(--gold);font-size:11px;margin-top:5px}.turn{font-size:8px;color:var(--cyan);margin-top:5px;min-height:10px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;gap:10px}.modes{display:flex;background:#0b0e1e;border:1px solid var(--line);padding:3px;border-radius:6px}.modes button{border:0;background:transparent;color:var(--muted);padding:8px 10px;font-size:10px;border-radius:4px}.modes button.on{background:var(--pink);color:#190d20}.count{font-size:10px;color:var(--muted)}
+    .card{background:linear-gradient(145deg,#252c54,#171b35);border:1px solid #596294;border-radius:9px;padding:22px 20px;min-height:235px;box-shadow:7px 7px 0 #090b18;position:relative;overflow:hidden}.card:before{content:"";position:absolute;inset:8px;border:1px dashed #59629455;pointer-events:none}.eyebrow{font-size:9px;color:var(--cyan);letter-spacing:.17em;position:relative}.question{font-size:clamp(18px,4vw,24px);line-height:1.42;margin:23px 0 16px;position:relative}.hint{font-size:10px;color:var(--muted);position:relative}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.actions button,.secondary{border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:13px 10px;font-size:10px}.actions .yes{background:#145b59;border-color:var(--cyan);color:#e7fffb}.actions .no{background:#542849;border-color:var(--pink)}.actions .later{grid-column:1/-1;background:#343052;border-color:#8e79cf}
+    .panel{margin-top:18px;border:1px solid var(--line);border-radius:7px;padding:14px;background:#171b34}.panelhead{display:flex;justify-content:space-between;align-items:center;font-size:11px}.panelhead small{color:var(--muted)}.deferred{font-size:10px;color:var(--muted);margin-top:9px}.foot{margin-top:22px;text-align:center;color:#7880a8;font-size:9px;line-height:1.8}
+    .overlay{position:fixed;inset:0;background:#070914df;display:none;place-items:center;padding:18px;z-index:5}.dialog{max-width:440px;width:100%;background:var(--panel);border:1px solid var(--pink);padding:20px;border-radius:8px;box-shadow:0 0 40px #ff5fa233}.dialog h2{font-size:16px;margin:0 0 12px}.choices{display:grid;gap:8px}.choices button{padding:12px;background:#292e56;border:1px solid var(--line);border-radius:5px;text-align:left;font-size:11px}.close{margin-top:12px;width:100%;padding:10px;background:transparent;border:1px solid var(--line);border-radius:5px;font-size:10px}
+    @media(max-width:420px){.wrap{padding:16px 12px 28px}.card{padding:19px 16px}.player{padding:10px 4px}.pname{font-size:11px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="brand">ARCADE SYSTEM // 2026</div><div class="tag">BUILD 0.1 · LOCAL</div></div>
+  <h1>ПЕРЕЗАГРУЗКА</h1><div class="sub">THAILAND 2026 — ВЫХОД ИЗ РЕЖИМА «РАБОТА»</div>
+  <div class="status"><i class="dot"></i><span id="status">СИСТЕМА ГОТОВА · ЛОКАЛЬНАЯ ИГРА</span></div>
+  <section class="players" id="players"></section>
+  <div class="toolbar"><div class="modes"><button class="on" data-mode="travel">В ПУТИ</button><button data-mode="phuket">ПХУКЕТ</button></div><div class="count" id="count">КАРТА 01 / 12</div></div>
+  <section class="card"><div class="eyebrow" id="category">ПРОГРЕВ · ВОПРОС</div><div class="question" id="question">Загрузка...</div><div class="hint" id="hint">Ход переходит автоматически после выбора</div></section>
+  <div class="actions"><button class="yes" id="answered">✓ ОТВЕТ ДАН · +10 TC</button><button class="no" id="declined">✕ НЕ ОТВЕЧУ · −20 TC</button><button class="later" id="defer">◷ ОТВЕТИТЬ ПОЗЖЕ</button></div>
+  <section class="panel"><div class="panelhead"><strong>ОТЛОЖЕННЫЕ ВОПРОСЫ</strong><small id="deferCount">0 в очереди</small></div><div class="deferred" id="deferred">Пока пусто. Самое время быть смелыми.</div></section>
+  <div class="foot">СОХРАНЕНИЕ НА ЭТОМ УСТРОЙСТВЕ · OFFLINE READY<br>СИНХРОНИЗАЦИЯ И ОБЩИЙ АРХИВ БУДУТ ПОДКЛЮЧЕНЫ ОТДЕЛЬНО</div>
+</main>
+<div class="overlay" id="overlay"><div class="dialog"><h2>КОГДА ВЕРНЁМСЯ К ЭТОМУ ВОПРОСУ?</h2><div class="choices" id="choices"></div><button class="close" id="close">ЗАКРЫТЬ</button></div></div>
+<script>
+(() => {
+ const players=[{name:'ГЕНА',icon:'🕹️',score:0},{name:'МАША',icon:'🎨',score:0},{name:'ЛИЗА',icon:'🐕',score:0}];
+ const decks={
+ travel:[
+ ['РАЗОГРЕВ','Какой момент последних двух лет ты хотел(а) бы пережить ещё раз — не чтобы что-то исправить, а просто побыть там снова?'],
+ ['БЕЗ ФИЛЬТРОВ','В какой ситуации ты делаешь вид, что тебе всё равно, хотя на самом деле совсем не всё равно?'],
+ ['АРХИВ','Какая наша общая история каждый раз смешит тебя, даже если её уже рассказывали сто раз?'],
+ ['ПОВОРОТ','Если бы можно было на месяц исчезнуть из привычной жизни без последствий — куда бы ты направился и что оставил позади?'],
+ ['ЧЕСТНО','Что окружающие часто неправильно понимают в тебе?'],
+ ['АБСУРД','Кому из нашей троицы нельзя доверить переговоры с тайским гекконом — и почему?'],
+ ['ПАМЯТЬ','Какой маленький эпизод из детства до сих пор влияет на то, как ты живёшь?'],
+ ['ПЕРЕЗАГРУЗКА','Что ты давно хочешь попробовать, но всё откладываешь под предлогом «потом»?'],
+ ['ДРУЗЬЯ','За что ты ценишь каждого из нас, но редко говоришь вслух?'],
+ ['ВЫБОР','Какую свою привычку ты бы с удовольствием оставил(а) в Рудном?'],
+ ['БУДУЩЕЕ','Представь, что через год ты говоришь: «Это был очень хороший год». Что должно произойти?'],
+ ['ФИНАЛЬНЫЙ БОСС','Какой вопрос ты надеялся(ась), что сегодня никто не задаст?']
+ ],
+ phuket:[
+ ['МИССИЯ','Найди на улице предмет, который идеально описывает сегодняшний день. Сфотографируй и объясни выбор.'],
+ ['МИССИЯ','Закажи что-нибудь незнакомое и дай остальным угадать, что это по вкусу.'],
+ ['МИССИЯ','Сними 10-секундный трейлер нашего отпуска в стиле дорогого боевика.'],
+ ['МИССИЯ','Найди самый нелепый сувенир. Придумай ему легенду и презентуй команде.'],
+ ['МИССИЯ','Попроси прохожего посоветовать место, которое не указано в туристических топах.'],
+ ['МИССИЯ','Сделай групповое фото, на котором каждый изображает своё внутреннее состояние.'],
+ ['МИССИЯ','Устрой дегустацию трёх неизвестных фруктов. Команда выставляет оценки.'],
+ ['МИССИЯ','Найди место с видом и устрой минуту абсолютного молчания без телефонов.'],
+ ['МИССИЯ','Придумай название сегодняшнему дню так, будто это серия сериала.'],
+ ['МИССИЯ','Запиши короткое голосовое сообщение себе из будущего — прослушать дома.'],
+ ['МИССИЯ','Пусть каждый выберет другому маленькое приключение на ближайший час.'],
+ ['МИССИЯ','Соберите общий кадр «мы действительно выбрались». Без постановки.']
+ ]};
+ let mode='travel',turn=0,index=0,used={travel:[],phuket:[]},deferred=[];
+ const saved=localStorage.getItem('pz_state_v1');
+ if(saved){try{const s=JSON.parse(saved);if(s.players?.length===3){s.players.forEach((p,i)=>players[i].score=p.score||0);turn=s.turn||0;index=s.index||0;mode=s.mode||'travel';used=s.used||used;deferred=s.deferred||[]}}catch(e){}}
+ const $=id=>document.getElementById(id);
+ function save(){localStorage.setItem('pz_state_v1',JSON.stringify({players,turn,index,mode,used,deferred}))}
+ function render(){
+  $('players').innerHTML=players.map((p,i)=>'<div class="player '+(i===turn?'active':'')+'"><span class="avatar">'+p.icon+'</span><div class="pname">'+p.name+'</div><div class="score">'+p.score+' TC</div><div class="turn">'+(i===turn?'ТВОЙ ХОД':'')+'</div></div>').join('');
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+  const deck=decks[mode];if(index>=deck.length){$('question').textContent='КОЛОДА ПРОЙДЕНА. Вы красавчики. Перемешиваем новый круг.';$('category').textContent='LEVEL COMPLETE';$('count').textContent='КРУГ ЗАВЕРШЁН';}else{const c=deck[index];$('category').textContent=c[0]+' · '+(mode==='travel'?'В ПУТИ':'ПХУКЕТ');$('question').textContent=c[1];$('count').textContent='КАРТА '+String(index+1).padStart(2,'0')+' / '+deck.length;}
+  $('deferCount').textContent=deferred.length+' в очереди';$('deferred').textContent=deferred.length?deferred.map((d,i)=>(i+1)+'. '+d.player+' — «'+d.question+'» ('+d.when+')').join(' · '):'Пока пусто. Самое время быть смелыми.';save();
+ }
+ function advance(){turn=(turn+1)%3;index++;if(index>=decks[mode].length)index=0;render()}
+ $('answered').onclick=()=>{players[turn].score+=10;advance()};
+ $('declined').onclick=()=>{players[turn].score-=20;advance()};
+ $('defer').onclick=()=>{$('overlay').style.display='grid';$('choices').innerHTML=['Когда буду бухой','Когда буду под алкоголем','Когда буду под допингом','Просто позже'].map(v=>'<button>'+v+'</button>').join('');$('choices').querySelectorAll('button').forEach(b=>b.onclick=()=>{deferred.push({player:players[turn].name,question:decks[mode][index][1],when:b.textContent});$('overlay').style.display='none';advance()})};
+ $('close').onclick=()=>$('overlay').style.display='none';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;index=0;render()});
+ render();
+})();
+</script>
+</body></html>
