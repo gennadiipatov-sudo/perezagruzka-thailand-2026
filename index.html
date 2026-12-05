@@ -5,42 +5,52 @@
 <meta name="theme-color" content="#101522"><title>ПЕРЕЗАГРУЗКА | THAILAND 2026</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--ice:#d8e8ee;--muted:#9eb0ba;--pink:#ff5b9d;--cyan:#5de8df;--gold:#ffd477;--panel:#171e31;--line:#536477}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0d1420;color:#f5f0df;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}body{min-height:100svh}
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Press+Start+2P&display=swap');
+:root{--ink:#fff1d2;--muted:#c3cadb;--pink:#ff5b9d;--cyan:#5de8df;--gold:#ffd477;--panel:#111a31;--line:#65759a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#10162b;color:var(--ink);font-family:'Russo One',system-ui,sans-serif}body{min-height:100svh}
 button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
-.screen{min-height:100svh;display:none;position:relative;overflow:hidden;padding:22px 18px calc(24px + env(safe-area-inset-bottom));}.screen.active{display:flex;flex-direction:column}
-#intro{justify-content:space-between;background:linear-gradient(180deg,#172638 0%,#273747 42%,#6a7274 75%,#242d38 100%)}
-.city{position:absolute;inset:0;pointer-events:none;opacity:.95;background:
-linear-gradient(180deg,transparent 0 55%,#aab4b2 55% 56%,transparent 56%),
-linear-gradient(90deg,transparent 0 5%,#202b37 5% 18%,transparent 18% 22%,#34414a 22% 39%,transparent 39% 43%,#1c2935 43% 61%,transparent 61% 66%,#35434a 66% 84%,transparent 84%),
-linear-gradient(180deg,transparent 0 62%,#202a33 62% 100%)}
-.city:before{content:"";position:absolute;left:0;right:0;bottom:17%;height:28%;background:repeating-linear-gradient(90deg,#283540 0 42px,#52616a 42px 46px,#202b36 46px 88px);clip-path:polygon(0 22%,14% 22%,14% 0,27% 0,27% 32%,40% 32%,40% 8%,57% 8%,57% 24%,71% 24%,71% 0,86% 0,86% 18%,100% 18%,100% 100%,0 100%)}
-.city:after{content:"";position:absolute;bottom:0;left:0;right:0;height:19%;background:repeating-linear-gradient(90deg,#222b35 0 18px,#414c53 18px 20px,#29343d 20px 55px);border-top:5px solid #aab5b1}
-.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-12px;color:#f3fbff;text-shadow:0 0 5px #fff;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110svh)}}
-.intro-top,.intro-bottom{position:relative;z-index:1}.kicker{font-size:10px;letter-spacing:.2em;color:#c3d7df}.intro-title{font-size:clamp(28px,8vw,46px);line-height:1.12;max-width:540px;margin:24px 0 0;color:#fff3db;text-shadow:3px 3px #9a416c,6px 6px #172333}
-.intro-copy{font-size:clamp(13px,3.8vw,16px);line-height:1.7;color:#fff5e7;text-shadow:1px 2px #172333;margin:0 0 18px;max-width:560px}
-.countdown{font-size:11px;color:#c8e5e7;letter-spacing:.12em;margin:0 0 18px}
-.primary{width:100%;border:2px solid #ffc2d7;background:var(--pink);color:#220f1e;padding:16px 12px;font-weight:900;letter-spacing:.08em;box-shadow:4px 4px #3c203d;border-radius:2px}
-.secondary{border:1px solid var(--line);background:#273247;padding:12px;border-radius:2px}
-#questionnaire{background:radial-gradient(ellipse at 50% 0,#27354a,#0d1420 72%);gap:18px}
-.qtop{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--cyan);letter-spacing:.12em}.progress{height:5px;background:#303b4b}.progress>i{display:block;height:100%;background:var(--pink);width:0;transition:width .2s}
-.qcard{margin:auto 0;background:linear-gradient(145deg,#202b40,#141c2e);border:1px solid #65758a;padding:22px 18px;box-shadow:5px 5px #080d17;min-height:280px}
-.qnum{color:var(--gold);font-size:10px;letter-spacing:.15em}.qtitle{font-size:clamp(19px,5vw,25px);line-height:1.4;margin:18px 0}
-.qhint{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:14px}
-.answers{display:grid;gap:9px}.option{display:flex;gap:10px;align-items:flex-start;background:#27344a;border:1px solid #53647a;padding:12px;text-align:left;font-size:12px;line-height:1.4}.option.selected{border-color:var(--cyan);background:#21434a}.option input{accent-color:var(--pink);margin-top:2px}
-textarea,.freeinput{width:100%;background:#101827;border:1px solid #62738a;color:#fff;padding:12px;min-height:94px;resize:vertical;font-size:13px}
-input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-size:23px;color:var(--gold);text-align:center;margin:12px}
-.qnav{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.qnav button{padding:14px 8px;font-size:11px}.qfooter{text-align:center;color:#8193a4;font-size:9px;line-height:1.5}
-#done{justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 18%,#3d315e,#17243b 48%,#0d1420 78%);text-align:center}
-.done-title{font-size:clamp(24px,7vw,34px);line-height:1.3;color:#ffe5a6;text-shadow:3px 3px #8c3c75}.done-copy{font-size:13px;line-height:1.7;color:#c4d0d8}.trip-label{font-size:10px;letter-spacing:.2em;color:var(--cyan)}.trip-clock{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0 4px}.timebox{background:#111b2b;border:1px solid #65758a;padding:13px 3px;box-shadow:3px 3px #080d17}.timebox strong{display:block;font-size:clamp(22px,6vw,32px);color:#fff0c9}.timebox span{display:block;font-size:8px;color:#9fb3c2;margin-top:6px;letter-spacing:.1em}.trip-foot{font-size:9px;color:#a9b7c4;letter-spacing:.12em}
+.screen{min-height:100svh;display:none;position:relative;overflow:hidden;padding:18px 16px calc(20px + env(safe-area-inset-bottom));background-image:linear-gradient(180deg,rgba(7,12,30,.48),rgba(7,12,30,.76)),url('assets/rudny-intro.webp');background-size:cover;background-position:center;background-repeat:no-repeat}
+.screen.active{display:flex;flex-direction:column}
+#intro{padding:0;background-image:url('assets/rudny-intro.webp');background-size:cover;background-position:center center;justify-content:flex-start}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}.flake{position:absolute;top:-12px;color:#fff;text-shadow:0 0 6px #fff;animation:fall linear infinite;opacity:.9}@keyframes fall{to{transform:translateY(110svh)}}
+.countdown-live{position:absolute;z-index:4;top:27.3%;left:20%;width:60%;height:10.6%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111a34;border:2px solid #a69abf;border-radius:16px;box-shadow:0 0 0 4px #0b1027;color:#fff0d5;text-align:center}
+.countdown-live span{font-family:'Press Start 2P',monospace;font-size:clamp(6px,1.8vw,9px);letter-spacing:.05em;color:#e9d6d8;margin-bottom:8px}
+.countdown-live strong{font-family:'Press Start 2P',monospace;font-size:clamp(12px,4vw,19px);letter-spacing:.04em}
+.intro-hit{position:absolute;z-index:5;left:16%;width:68%;bottom:8.6%;height:9.6%;border:0;background:transparent;box-shadow:none;padding:0}
+#questionnaire{gap:14px;isolation:isolate}
+#questionnaire:before,#done:before{content:"";position:absolute;inset:0;background:rgba(8,13,31,.73);z-index:-1}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-family:'Press Start 2P',monospace;font-size:8px;color:var(--cyan);letter-spacing:.04em;text-shadow:2px 2px #12152b}
+.progress{height:6px;background:#28334e;border:1px solid #6d7893}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ff5b9d,#ffd477);width:0;transition:width .2s}
+.qcard{margin:auto 0;background:rgba(17,25,48,.93);border:3px solid #e4b9a0;padding:20px 17px;box-shadow:5px 5px #080d1d,0 0 22px #ff5b9d35;min-height:270px;border-radius:7px}
+.qnum{font-family:'Press Start 2P',monospace;color:var(--gold);font-size:8px;letter-spacing:.06em}
+.qtitle{font-family:'Russo One',sans-serif;font-size:clamp(19px,5.1vw,25px);line-height:1.38;margin:16px 0;color:#fff1d2;text-shadow:2px 2px #3e2c5c}
+.qhint{font-family:'Russo One',sans-serif;font-size:12px;color:#c7d1e4;line-height:1.5;margin-bottom:13px}
+.answers{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;background:rgba(43,54,84,.94);border:1px solid #7b83a1;padding:11px;text-align:left;font-size:12px;line-height:1.45;border-radius:4px}.option.selected{border:2px solid var(--cyan);background:#21434a}.option input{accent-color:var(--pink);margin-top:3px}
+textarea,.freeinput{width:100%;background:#111a30;border:1px solid #b2a3a4;color:#fff;padding:12px;min-height:94px;resize:vertical;font-family:'Russo One',sans-serif;font-size:13px;border-radius:4px}
+input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-family:'Press Start 2P',monospace;font-size:17px;color:var(--gold);text-align:center;margin:12px}
+.qnav{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.qnav button{padding:14px 8px;font-family:'Press Start 2P',monospace;font-size:8px}
+.primary{width:100%;border:3px solid #f6c7a5;background:linear-gradient(180deg,#42a54c,#17602f);color:#fff2d5;padding:16px 12px;font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.5;box-shadow:4px 5px #0a1720,0 0 12px #4cc56b45;border-radius:5px}
+.secondary{border:2px solid #8390b0;background:#252e4c;padding:12px;border-radius:4px;color:#fff0d5}
+.qfooter{text-align:center;color:#d4d7e3;font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.8;text-shadow:1px 1px #080d1d}
+#done{justify-content:center;gap:14px;text-align:center;isolation:isolate}
+#done:before{background:rgba(8,13,31,.80)}
+.done-title{font-family:'Press Start 2P',monospace;font-size:clamp(15px,4.5vw,23px);line-height:1.65;color:#ffe5a6;text-shadow:3px 3px #8c3c75}
+.done-copy{font-family:'Russo One',sans-serif;font-size:15px;line-height:1.65;color:#fff1d2}
+.trip-label{font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.8;letter-spacing:.04em;color:var(--cyan)}
+.trip-clock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 3px}
+.timebox{background:rgba(17,27,48,.95);border:2px solid #8b83a6;padding:12px 2px;box-shadow:3px 3px #080d17}
+.timebox strong{display:block;font-family:'Press Start 2P',monospace;font-size:clamp(13px,4vw,19px);color:#fff0c9}
+.timebox span{display:block;font-family:'Press Start 2P',monospace;font-size:6px;color:#c6d0e2;margin-top:8px;letter-spacing:0}
+.trip-foot{font-family:'Press Start 2P',monospace;font-size:7px;color:#d9d5e7;letter-spacing:.1em}
+#finish{margin-top:4px}
 @media(min-width:600px){.screen{padding-left:max(22px,calc((100vw - 540px)/2));padding-right:max(22px,calc((100vw - 540px)/2))}}
 </style></head><body>
-<section class="screen active" id="intro"><div class="city"></div><div class="snow" id="snow"></div>
- <div class="intro-top"><div class="kicker">RUDNY · KOSTANAY REGION · WINTER 2026</div><h1 class="intro-title">СКОРО.<br>СКОРО БУДЕМ<br>ЕБЛАНИТЬ.</h1></div>
- <div class="intro-bottom"><p class="countdown" id="countdown">ДО ВЫЛЕТА: ...</p><p class="intro-copy">Давайте, бабоньки, девоньки мои. Для того чтобы всё было максимально вайбово, вам необходимо пройти анкетку. Как в школе.</p><button class="primary" id="start">ПРОЙТИ АНКЕТКУ</button></div>
+<section class="screen active" id="intro"><div class="snow"></div>
+ <div class="countdown-live"><span>ДО ВЫЛЕТА</span><strong id="countdown">-- ДН · -- Ч · -- МИН</strong></div>
+ <button class="intro-hit" id="start" aria-label="Пройти анкету"></button>
 </section>
-<section class="screen" id="questionnaire"><div class="qtop"><span>ПЕРЕЗАГРУЗКА // АНКЕТА</span><span id="progressText">01 / 17</span></div><div class="progress"><i id="progressBar"></i></div><div class="qcard"><div class="qnum" id="qnum">ВОПРОС 01</div><h2 class="qtitle" id="qtitle"></h2><div class="qhint" id="qhint"></div><div id="answerArea" class="answers"></div></div><div class="qnav"><button class="secondary" id="back">НАЗАД</button><button class="primary" id="next">ДАЛЕЕ</button></div><div class="qfooter">ОТВЕТЫ СОХРАНЯЮТСЯ НА ЭТОМ УСТРОЙСТВЕ · МОЖНО ВЕРНУТЬСЯ ПОЗЖЕ</div></section>
-<section class="screen" id="done"><div class="kicker">QUESTIONNAIRE // COMPLETE</div><h1 class="done-title">ОТЛИЧНО.<br>АНКЕТКА ПРОЙДЕНА.</h1><p class="done-copy" id="submitStatus">Нажми кнопку ниже — ответы придут Гене в Telegram. ❤️</p><div class="trip-label">ДО ГЛАВНОГО ПУТЕШЕСТВИЯ ОСТАЛОСЬ</div><div class="trip-clock"><div class="timebox"><strong id="tdays">--</strong><span>ДНЕЙ</span></div><div class="timebox"><strong id="thours">--</strong><span>ЧАСОВ</span></div><div class="timebox"><strong id="tmins">--</strong><span>МИНУТ</span></div><div class="timebox"><strong id="tsecs">--</strong><span>СЕКУНД</span></div></div><div class="trip-foot">PHUKET · THAILAND · 2026/27</div><button class="primary" id="finish">ОТПРАВИТЬ ОТВЕТЫ</button></section>
+<section class="screen" id="questionnaire"><div class="snow"></div><div class="qtop"><span>ПЕРЕЗАГРУЗКА // АНКЕТА</span><span id="progressText">01 / 17</span></div><div class="progress"><i id="progressBar"></i></div><div class="qcard"><div class="qnum" id="qnum">ВОПРОС 01</div><h2 class="qtitle" id="qtitle"></h2><div class="qhint" id="qhint"></div><div id="answerArea" class="answers"></div></div><div class="qnav"><button class="secondary" id="back">НАЗАД</button><button class="primary" id="next">ДАЛЕЕ</button></div><div class="qfooter">ОТВЕТЫ СОХРАНЯЮТСЯ НА ЭТОМ УСТРОЙСТВЕ · МОЖНО ВЕРНУТЬСЯ ПОЗЖЕ</div></section>
+<section class="screen" id="done"><div class="snow"></div><div class="kicker">QUESTIONNAIRE // COMPLETE</div><h1 class="done-title">ОТЛИЧНО.<br>АНКЕТКА ПРОЙДЕНА.</h1><p class="done-copy">Поеблань пока в одиночестве, скоро будем делать это все вместе.</p><p class="done-copy" id="submitStatus" aria-live="polite"></p><div class="trip-label">ДО ГЛАВНОГО ПУТЕШЕСТВИЯ ОСТАЛОСЬ</div><div class="trip-clock"><div class="timebox"><strong id="tdays">--</strong><span>ДНЕЙ</span></div><div class="timebox"><strong id="thours">--</strong><span>ЧАСОВ</span></div><div class="timebox"><strong id="tmins">--</strong><span>МИНУТ</span></div><div class="timebox"><strong id="tsecs">--</strong><span>СЕКУНД</span></div></div><div class="trip-foot">PHUKET · THAILAND · 2026/27</div><button class="primary" id="finish">ОТПРАВИТЬ ОБЕЗЬЯНКОЙ</button></section>
 <script>
 (()=> {
  const questions=[
@@ -62,12 +72,12 @@ input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-size:23px;c
  {t:"Как ты хочешь, чтобы остальные участники помогали тебе во время долгого перелёта?",type:"multi",own:true,o:["Не трогать, хочу спать","Будить к еде","Следить, чтобы я не пропустила пересадку","Развлекать меня","Помогать с багажом и организацией","Приносить воду, еду и заботу","Быть рядом, если станет тревожно или некомфортно","Я сама справлюсь"]},
  {t:"Как думаешь, у кого по прилёту будет самый насыщенный и яркий букет? 💐",type:"single",o:["У Эдуарда","У Димы","У Гены","У Лизы","У Маши","У Данила","У Ани","У нашего мопеда 🛵","У кресла в Машиной квартире 😂"]}
  ];
- const key='pz_questionnaire_v1';let state={index:0,answers:{}};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+ const ORDER=[0,1,2,13,3,4,5,12,6,7,8,14,9,10,16,11,15];\n const key='pz_questionnaire_v1';let state={index:0,answers:{}};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
  const $=id=>document.getElementById(id);const save=()=>localStorage.setItem(key,JSON.stringify(state));
  function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id))}
- function snow(){const root=$('snow');for(let i=0;i<34;i++){const f=document.createElement('i');f.className='flake';f.textContent=i%4===0?'✦':'·';f.style.left=(Math.random()*100)+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.fontSize=(8+Math.random()*9)+'px';root.appendChild(f)}}
- function countdown(){const target=new Date('2026-12-16T19:00:00+05:00').getTime(),d=target-Date.now();if(d<=0){$('countdown').textContent='ПОРА ВЫДВИГАТЬСЯ';['tdays','thours','tmins','tsecs'].forEach(id=>{if($(id))$(id).textContent='00'});return}const days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);$('countdown').textContent='ДО ВЫЛЕТА: '+days+' ДН. '+h+' Ч. '+m+' МИН.';if($('tdays')){$('tdays').textContent=String(days).padStart(2,'0');$('thours').textContent=String(h).padStart(2,'0');$('tmins').textContent=String(m).padStart(2,'0');$('tsecs').textContent=String(s).padStart(2,'0')}}
- function render(){const q=questions[state.index],n=state.index+1,a=state.answers[n]??(q.type==='multi'?[]:'');$('qnum').textContent='ВОПРОС '+String(n).padStart(2,'0');$('qtitle').textContent=q.t;$('qhint').textContent=q.hint|| (q.max&&q.type==='multi'?'Выбери до '+q.max+' вариантов.':'');$('progressText').textContent=String(n).padStart(2,'0')+' / '+questions.length;$('progressBar').style.width=(n/questions.length*100)+'%';$('back').disabled=state.index===0;$('back').style.opacity=state.index===0?'.35':'1';$('next').textContent=state.index===questions.length-1?'ЗАВЕРШИТЬ':'ДАЛЕЕ';const box=$('answerArea');box.innerHTML='';
+ function snow(){document.querySelectorAll('.snow').forEach(root=>{for(let i=0;i<30;i++){const f=document.createElement('i');f.className='flake';f.textContent=i%5===0?'✦':'❄';f.style.left=(Math.random()*100)+'%';f.style.animationDuration=(8+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.fontSize=(7+Math.random()*10)+'px';root.appendChild(f)}})}
+ function countdown(){const target=new Date('2026-12-16T19:00:00+05:00').getTime(),d=target-Date.now();if(d<=0){$('countdown').textContent='ПОРА ВЫДВИГАТЬСЯ';['tdays','thours','tmins','tsecs'].forEach(id=>{if($(id))$(id).textContent='00'});return}const days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);$('countdown').textContent=String(days).padStart(2,'0')+' ДН · '+String(h).padStart(2,'0')+' Ч · '+String(m).padStart(2,'0')+' МИН';if($('tdays')){$('tdays').textContent=String(days).padStart(2,'0');$('thours').textContent=String(h).padStart(2,'0');$('tmins').textContent=String(m).padStart(2,'0');$('tsecs').textContent=String(s).padStart(2,'0')}}
+ function render(){const questionIndex=ORDER[state.index],q=questions[questionIndex],n=questionIndex+1,a=state.answers[n]??(q.type==='multi'?[]:'');$('qnum').textContent='ВОПРОС '+String(state.index+1).padStart(2,'0');$('qtitle').textContent=q.t;$('qhint').textContent=q.hint|| (q.max&&q.type==='multi'?'Выбери до '+q.max+' вариантов.':'');$('progressText').textContent=String(state.index+1).padStart(2,'0')+' / '+questions.length;$('progressBar').style.width=((state.index+1)/questions.length*100)+'%';$('back').disabled=state.index===0;$('back').style.opacity=state.index===0?'.35':'1';$('next').textContent=state.index===questions.length-1?'ЗАВЕРШИТЬ':'ДАЛЕЕ';const box=$('answerArea');box.innerHTML='';
  if(q.type==='text'){const t=document.createElement('textarea');t.placeholder='Напиши свой ответ…';t.value=a||'';t.oninput=()=>{state.answers[n]=t.value;save()};box.append(t)}
  if(q.type==='range'){const wrap=document.createElement('div');wrap.style.width='100%';const val=document.createElement('div');val.className='rangeval';val.textContent=(a===''?q.min:a)+q.unit;const r=document.createElement('input');r.type='range';r.min=q.min;r.max=q.max;r.value=a===''?q.min:a;r.oninput=()=>{state.answers[n]=Number(r.value);val.textContent=r.value+q.unit;save()};wrap.append(val,r);box.append(wrap)}
  if(q.type==='single'||q.type==='multi'){q.o.forEach(opt=>{const lab=document.createElement('label');lab.className='option'+((q.type==='multi'?a.includes(opt):a===opt)?' selected':'');const inp=document.createElement('input');inp.type=q.type==='multi'?'checkbox':'radio';inp.name='q'+n;inp.checked=q.type==='multi'?a.includes(opt):a===opt;inp.onchange=()=>{let v;if(q.type==='multi'){v=[...a];if(inp.checked){if(q.max&&v.length>=q.max){inp.checked=false;return}v.push(opt)}else v=v.filter(x=>x!==opt)}else v=opt;state.answers[n]=v;save();render()};lab.append(inp,document.createTextNode(opt));box.append(lab)})}
