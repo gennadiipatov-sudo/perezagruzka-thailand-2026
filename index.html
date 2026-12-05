@@ -11,7 +11,7 @@
 html,body{margin:0;min-height:100%;background:#11172b;color:var(--ink);font-family:'Russo One',system-ui,sans-serif}
 body{min-height:100svh}
 button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
-.screen{display:none;position:relative;isolation:isolate;overflow:hidden;min-height:100svh;height:100svh;padding:16px 15px calc(16px + env(safe-area-inset-bottom));background:#11172b url('assets/rudny-intro.webp?v=10') center center/cover no-repeat}
+.screen{display:none;position:relative;isolation:isolate;overflow:hidden;min-height:100svh;height:100svh;padding:16px 15px calc(16px + env(safe-area-inset-bottom));background:#11172b url('assets/rudny-intro-approved.webp?v=10') center center/cover no-repeat}
 .screen.active{display:flex;flex-direction:column}
 #intro{padding:0;justify-content:flex-start;align-items:stretch}
 .snow{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
@@ -21,8 +21,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .countdown-live strong{font-family:'Press Start 2P',monospace;font-size:clamp(8px,2.7vw,13px);line-height:1.7;letter-spacing:0;white-space:nowrap;text-shadow:2px 2px #111a34}
 .intro-hit{position:absolute;z-index:5;left:14%;width:72%;bottom:3.5%;min-height:54px;max-height:8%;border:3px solid #f6c7a5;background:linear-gradient(180deg,#39a94d,#12602d);color:#fff5d9;padding:12px 7px;font-family:'Press Start 2P',monospace;font-size:clamp(9px,2.8vw,12px);line-height:1.5;text-shadow:2px 2px #153b25;box-shadow:0 5px 0 #071b18,0 0 14px #50d66c55;border-radius:7px}
 .intro-hit:active{transform:translateY(3px);box-shadow:0 2px 0 #071b18}
-#questionnaire{gap:12px;background-image:linear-gradient(rgba(9,15,35,.58),rgba(9,15,35,.72)),url('assets/rudny-intro.webp?v=10');background-size:cover;background-position:center}
-#done{justify-content:center;gap:14px;text-align:center;background-image:linear-gradient(rgba(9,15,35,.65),rgba(9,15,35,.82)),url('assets/rudny-intro.webp?v=10');background-size:cover;background-position:center}
+#questionnaire{gap:12px;background-image:linear-gradient(rgba(9,15,35,.58),rgba(9,15,35,.72)),url('assets/rudny-intro-approved.webp?v=10');background-size:cover;background-position:center}
+#done{justify-content:center;gap:14px;text-align:center;background-image:linear-gradient(rgba(9,15,35,.65),rgba(9,15,35,.82)),url('assets/rudny-intro-approved.webp?v=10');background-size:cover;background-position:center}
 .qtop{display:flex;justify-content:space-between;align-items:center;font-family:'Press Start 2P',monospace;font-size:8px;color:var(--cyan);text-shadow:2px 2px #12152b}
 .progress{height:6px;background:#28334e;border:1px solid #6d7893}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ff5b9d,#ffd477);width:0;transition:width .2s}
 .qcard{margin:auto 0;background:rgba(17,25,48,.94);border:3px solid #e4b9a0;padding:20px 17px;box-shadow:5px 5px #080d1d,0 0 22px #ff5b9d35;min-height:270px;border-radius:7px;max-height:70svh;overflow:auto}
