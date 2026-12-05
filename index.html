@@ -11,12 +11,12 @@
 button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .screen{min-height:100svh;display:none;position:relative;overflow:hidden;padding:18px 16px calc(20px + env(safe-area-inset-bottom));background-image:linear-gradient(180deg,rgba(7,12,30,.48),rgba(7,12,30,.76)),url('assets/rudny-intro.webp');background-size:cover;background-position:center;background-repeat:no-repeat}
 .screen.active{display:flex;flex-direction:column}
-#intro{padding:0;background-image:url('assets/rudny-intro.webp');background-size:cover;background-position:center center;justify-content:flex-start}
+#intro{padding:0;height:100svh;min-height:100svh;background-image:url('assets/rudny-intro.webp');background-size:100% 100%;background-position:center;justify-content:flex-start}
 .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}.flake{position:absolute;top:-12px;color:#fff;text-shadow:0 0 6px #fff;animation:fall linear infinite;opacity:.9}@keyframes fall{to{transform:translateY(110svh)}}
-.countdown-live{position:absolute;z-index:4;top:27.3%;left:20%;width:60%;height:10.6%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111a34;border:2px solid #a69abf;border-radius:16px;box-shadow:0 0 0 4px #0b1027;color:#fff0d5;text-align:center}
-.countdown-live span{font-family:'Press Start 2P',monospace;font-size:clamp(6px,1.8vw,9px);letter-spacing:.05em;color:#e9d6d8;margin-bottom:8px}
-.countdown-live strong{font-family:'Press Start 2P',monospace;font-size:clamp(12px,4vw,19px);letter-spacing:.04em}
-.intro-hit{position:absolute;z-index:5;left:16%;width:68%;bottom:8.6%;height:9.6%;border:0;background:transparent;box-shadow:none;padding:0}
+.countdown-live{position:absolute;z-index:4;top:4.1%;left:22.5%;width:54%;height:4.6%;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;color:#fff0d5;text-align:center;pointer-events:none}
+.countdown-live span{display:none}
+.countdown-live strong{font-family:'Press Start 2P',monospace;font-size:clamp(9px,3.5vw,17px);letter-spacing:.04em;white-space:nowrap;text-shadow:2px 2px #111a34}
+.intro-hit{position:absolute;z-index:5;left:9.5%;width:81%;top:58%;height:12.5%;border:0;background:transparent;box-shadow:none;padding:0;border-radius:12px}
 #questionnaire{gap:14px;isolation:isolate}
 #questionnaire:before,#done:before{content:"";position:absolute;inset:0;background:rgba(8,13,31,.73);z-index:-1}
 .qtop{display:flex;justify-content:space-between;align-items:center;font-family:'Press Start 2P',monospace;font-size:8px;color:var(--cyan);letter-spacing:.04em;text-shadow:2px 2px #12152b}
@@ -47,7 +47,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-family:'Pre
 </style></head><body>
 <section class="screen active" id="intro"><div class="snow"></div>
  <div class="countdown-live"><span>ДО ВЫЛЕТА</span><strong id="countdown">-- ДН · -- Ч · -- МИН</strong></div>
- <button class="intro-hit" id="start" aria-label="Пройти анкету"></button>
+ <button class="intro-hit" id="start" aria-label="Пройти анкету" title="Пройти анкету"></button>
 </section>
 <section class="screen" id="questionnaire"><div class="snow"></div><div class="qtop"><span>ПЕРЕЗАГРУЗКА // АНКЕТА</span><span id="progressText">01 / 17</span></div><div class="progress"><i id="progressBar"></i></div><div class="qcard"><div class="qnum" id="qnum">ВОПРОС 01</div><h2 class="qtitle" id="qtitle"></h2><div class="qhint" id="qhint"></div><div id="answerArea" class="answers"></div></div><div class="qnav"><button class="secondary" id="back">НАЗАД</button><button class="primary" id="next">ДАЛЕЕ</button></div><div class="qfooter">ОТВЕТЫ СОХРАНЯЮТСЯ НА ЭТОМ УСТРОЙСТВЕ · МОЖНО ВЕРНУТЬСЯ ПОЗЖЕ</div></section>
 <section class="screen" id="done"><div class="snow"></div><div class="kicker">QUESTIONNAIRE // COMPLETE</div><h1 class="done-title">ОТЛИЧНО.<br>АНКЕТКА ПРОЙДЕНА.</h1><p class="done-copy">Поеблань пока в одиночестве, скоро будем делать это все вместе.</p><p class="done-copy" id="submitStatus" aria-live="polite"></p><div class="trip-label">ДО ГЛАВНОГО ПУТЕШЕСТВИЯ ОСТАЛОСЬ</div><div class="trip-clock"><div class="timebox"><strong id="tdays">--</strong><span>ДНЕЙ</span></div><div class="timebox"><strong id="thours">--</strong><span>ЧАСОВ</span></div><div class="timebox"><strong id="tmins">--</strong><span>МИНУТ</span></div><div class="timebox"><strong id="tsecs">--</strong><span>СЕКУНД</span></div></div><div class="trip-foot">PHUKET · THAILAND · 2026/27</div><button class="primary" id="finish">ОТПРАВИТЬ ОБЕЗЬЯНКОЙ</button></section>
