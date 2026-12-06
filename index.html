@@ -49,8 +49,8 @@ input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-family:'Pre
   .music-toggle{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border:2px solid #ff69bd;border-radius:50%;background:rgba(22,12,48,.82);color:#fff;font-size:20px;box-shadow:0 0 14px #ff4fbe88;display:grid;place-items:center}.music-toggle.off{opacity:.65;border-color:#8790aa;box-shadow:none}.music-toggle:active{transform:scale(.94)}
 
 /* Soft snowfall transition between questionnaire cards */
-.snowTransitionLayer{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;opacity:0;background:rgba(9,18,39,0);transition:opacity .18s ease}
-.snowTransitionLayer.active{opacity:1;background:rgba(9,18,39,.20)}
+.snowTransitionLayer{position:fixed;inset:0;z-index:99;pointer-events:none;overflow:hidden;opacity:0;background:rgba(9,18,39,0);transition:opacity .34s ease}
+.snowTransitionLayer.active{opacity:1;background:rgba(9,18,39,.88)}
 .snowTransitionLayer .transition-flake{position:absolute;top:-12%;color:#f5fbff;text-shadow:0 0 8px #d9efff,0 0 18px #9bcfff;animation:snowSweep var(--fall-time) linear forwards;opacity:0}
 @keyframes snowSweep{0%{transform:translate3d(0,-12vh,0) rotate(0);opacity:0}12%{opacity:.95}82%{opacity:.9}100%{transform:translate3d(var(--drift),115vh,0) rotate(240deg);opacity:0}}
 .qcard,.qtop,.progress,.qnav,.qfooter{transition:opacity .28s ease,transform .38s ease,filter .3s ease}
@@ -129,33 +129,43 @@ input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-family:'Pre
    o.connect(g);g.connect(clickCtx.destination);o.start();o.stop(clickCtx.currentTime+.04);
   }catch(e){}
  }
- function snowTransition(){
+ function snowTransition(update){
   return new Promise(resolve=>{
    const screen=document.querySelector('.screen.active');
-   if(!screen||matchMedia('(prefers-reduced-motion: reduce)').matches){resolve();return}
-   let layer=screen.querySelector('.snowTransitionLayer');
-   if(!layer){layer=document.createElement('div');layer.className='snowTransitionLayer';layer.setAttribute('aria-hidden','true');screen.appendChild(layer)}
+   if(!screen||matchMedia('(prefers-reduced-motion: reduce)').matches){if(update)update();resolve();return}
+   let layer=document.getElementById('snowTransitionGlobal');
+   if(!layer){layer=document.createElement('div');layer.id='snowTransitionGlobal';layer.className='snowTransitionLayer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer)}
    layer.innerHTML='';
-   for(let i=0;i<46;i++){
+   for(let i=0;i<58;i++){
     const flake=document.createElement('i');flake.className='transition-flake';flake.textContent=i%7===0?'✦':'❄';
-    flake.style.left=(Math.random()*100)+'%';flake.style.fontSize=(8+Math.random()*13)+'px';
-    flake.style.setProperty('--fall-time',(0.62+Math.random()*.52)+'s');
-    flake.style.setProperty('--drift',(-35+Math.random()*70)+'px');
-    flake.style.animationDelay=(Math.random()*.18)+'s';layer.appendChild(flake);
+    flake.style.left=(Math.random()*100)+'%';flake.style.fontSize=(9+Math.random()*15)+'px';
+    flake.style.setProperty('--fall-time',(0.72+Math.random()*.48)+'s');
+    flake.style.setProperty('--drift',(-42+Math.random()*84)+'px');
+    flake.style.animationDelay=(Math.random()*.12)+'s';layer.appendChild(flake);
    }
-   layer.classList.add('active');screen.classList.add('is-leaving');
-   setTimeout(()=>{screen.classList.remove('is-leaving');screen.classList.add('is-entering');layer.classList.remove('active');
-    setTimeout(()=>{layer.innerHTML='';screen.classList.remove('is-entering');resolve()},620);
-   },280);
+   screen.classList.add('is-leaving');layer.classList.add('active');
+   // Hide the old card first. Swap content only once snowfall covers the whole screen.
+   setTimeout(()=>{
+    if(update)update();
+    const nextScreen=document.querySelector('.screen.active');
+    if(nextScreen)nextScreen.classList.add('is-entering');
+    screen.classList.remove('is-leaving');
+    // Keep snow over the new content briefly, then reveal the new question smoothly.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>layer.classList.remove('active')));
+    setTimeout(()=>{
+     if(nextScreen)nextScreen.classList.remove('is-entering');
+     layer.innerHTML='';resolve();
+    },680);
+   },300);
   });
  }
  function render(){const questionIndex=ORDER[state.index],q=questions[questionIndex],n=questionIndex+1,a=state.answers[n]??(q.type==='multi'?[]:'');$('qnum').textContent='ВОПРОС '+String(state.index+1).padStart(2,'0');$('qtitle').textContent=q.t;$('qhint').textContent=q.hint|| (q.max&&q.type==='multi'?'Выбери до '+q.max+' вариантов.':'');$('progressText').textContent=String(state.index+1).padStart(2,'0')+' / '+questions.length;$('progressBar').style.width=((state.index+1)/questions.length*100)+'%';$('back').disabled=state.index===0;$('back').style.opacity=state.index===0?'.35':'1';$('next').textContent=state.index===questions.length-1?'ЗАВЕРШИТЬ':'ДАЛЕЕ';const box=$('answerArea');box.innerHTML='';
  if(q.type==='text'){const t=document.createElement('textarea');t.placeholder='Напиши свой ответ…';t.value=a||'';t.oninput=()=>{state.answers[n]=t.value;save()};box.append(t)}
  if(q.type==='range'){const wrap=document.createElement('div');wrap.style.width='100%';const val=document.createElement('div');val.className='rangeval';val.textContent=(a===''?q.min:a)+q.unit;const r=document.createElement('input');r.type='range';r.min=q.min;r.max=q.max;r.value=a===''?q.min:a;r.oninput=()=>{state.answers[n]=Number(r.value);val.textContent=r.value+q.unit;save()};wrap.append(val,r);box.append(wrap)}
- if(q.type==='single'||q.type==='multi'){q.o.forEach(opt=>{const lab=document.createElement('label');lab.className='option'+((q.type==='multi'?a.includes(opt):a===opt)?' selected':'');const inp=document.createElement('input');inp.type=q.type==='multi'?'checkbox':'radio';inp.name='q'+n;inp.checked=q.type==='multi'?a.includes(opt):a===opt;inp.onchange=()=>{let v;if(q.type==='multi'){v=[...a];if(inp.checked){if(q.max&&v.length>=q.max){inp.checked=false;return}v.push(opt)}else v=v.filter(x=>x!==opt)}else v=opt;state.answers[n]=v;save();render()};lab.append(inp,document.createTextNode(opt));box.append(lab)})}
+ if(q.type==='single'||q.type==='multi'){q.o.forEach(opt=>{const lab=document.createElement('label');lab.className='option'+((q.type==='multi'?a.includes(opt):a===opt)?' selected':'');const inp=document.createElement('input');inp.type=q.type==='multi'?'checkbox':'radio';inp.name='q'+n;inp.checked=q.type==='multi'?a.includes(opt):a===opt;inp.onchange=()=>{tinyClick();let v;if(q.type==='multi'){v=[...a];if(inp.checked){if(q.max&&v.length>=q.max){inp.checked=false;return}v.push(opt)}else v=v.filter(x=>x!==opt)}else v=opt;state.answers[n]=v;save();render()};lab.append(inp,document.createTextNode(opt));box.append(lab)})}
  if(q.own){const t=document.createElement('input');t.className='freeinput';t.placeholder='Свой вариант (необязательно)';t.value=state.answers[n+'_other']||'';t.oninput=()=>{state.answers[n+'_other']=t.value;save()};box.append(t)}
  }
- $('start').onclick=()=>{tinyClick();startMusic();show('questionnaire');render()};$('back').onclick=async()=>{if(transitionBusy||state.index===0)return;transitionBusy=true;tinyClick();await snowTransition();state.index--;save();render();transitionBusy=false};$('next').onclick=async()=>{if(transitionBusy)return;save();tinyClick();transitionBusy=true;await snowTransition();if(state.index<questions.length-1){state.index++;save();render()}else{show('done')}transitionBusy=false};async function submitAnswers(){const btn=$('finish'),status=$('submitStatus');const webApp=window.Telegram?.WebApp;const initData=webApp?.initData||'';if(!initData){status.textContent='Открой анкету внутри Telegram через кнопку бота. В обычном браузере отправка недоступна.';return}btn.disabled=true;btn.textContent='ОТПРАВЛЯЕМ...';status.textContent='Секунду, отправляем ответы Гене в Telegram…';try{const response=await fetch('https://perezagruzka-api.gennadiipatov.workers.dev/api/questionnaire/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:'thailand-2026',initData,answers:state.answers})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Не удалось отправить ответы');status.textContent='ВАШ ОТВЕТ ЗАФИКСИРОВАН ❤️ Гена получил анкету в Telegram.';btn.textContent='ОТВЕТ ЗАФИКСИРОВАН';}catch(error){status.textContent='Не получилось отправить: '+error.message+'. Нажми кнопку ещё раз.';btn.disabled=false;btn.textContent='ПОВТОРИТЬ ОТПРАВКУ';}} $('finish').onclick=async()=>{if(transitionBusy)return;transitionBusy=true;tinyClick();await snowTransition();show('done');transitionBusy=false;await submitAnswers()};snow();countdown();setInterval(countdown,1000);
+ $('start').onclick=()=>{tinyClick();startMusic();show('questionnaire');render()};$('back').onclick=async()=>{if(transitionBusy||state.index===0)return;transitionBusy=true;tinyClick();await snowTransition(()=>{state.index--;save();render()});transitionBusy=false};$('next').onclick=async()=>{if(transitionBusy)return;save();tinyClick();transitionBusy=true;await snowTransition(()=>{if(state.index<questions.length-1){state.index++;save();render()}else{show('done')}});transitionBusy=false};async function submitAnswers(){const btn=$('finish'),status=$('submitStatus');const webApp=window.Telegram?.WebApp;const initData=webApp?.initData||'';if(!initData){status.textContent='Открой анкету внутри Telegram через кнопку бота. В обычном браузере отправка недоступна.';return}btn.disabled=true;btn.textContent='ОТПРАВЛЯЕМ...';status.textContent='Секунду, отправляем ответы Гене в Telegram…';try{const response=await fetch('https://perezagruzka-api.gennadiipatov.workers.dev/api/questionnaire/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:'thailand-2026',initData,answers:state.answers})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Не удалось отправить ответы');status.textContent='ВАШ ОТВЕТ ЗАФИКСИРОВАН ❤️ Гена получил анкету в Telegram.';btn.textContent='ОТВЕТ ЗАФИКСИРОВАН';}catch(error){status.textContent='Не получилось отправить: '+error.message+'. Нажми кнопку ещё раз.';btn.disabled=false;btn.textContent='ПОВТОРИТЬ ОТПРАВКУ';}} $('finish').onclick=async()=>{if(transitionBusy)return;transitionBusy=true;tinyClick();await snowTransition(()=>show('done'));transitionBusy=false;await submitAnswers()};snow();countdown();setInterval(countdown,1000);
  if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
 })();
 </script></body></html>
