@@ -95,7 +95,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-family:'Pre
  function musicCycle(t){
    const bpm=98,beat=60/bpm,bar=beat*4,progressions=[[146.83,174.61,220,261.63],[116.54,146.83,174.61,207.65],[174.61,220,261.63,329.63],[130.81,164.81,196,233.08]];
    progressions.forEach((chord,b)=>{const base=t+b*bar;
-     chord.forEach(hz=>audioNode(hz,base,bar*1.85,.018,'triangle',1100));
+     chord.forEach(hz=>audioNode(hz,base,bar*.98,.018,'triangle',1100));
      audioNode(chord[0]/2,base,bar*.78,.085,'triangle',420);
      [0,1,2,3].forEach(n=>audioNode(chord[(n*2+b)%4]*2,base+n*beat,beat*.42,.045,'sine',3600));
      [0,1,2,3].forEach(n=>audioNode(55,base+n*beat,.16,n===0?.11:.065,'sine',150));
