@@ -103,17 +103,48 @@ input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-family:'Pre
 
  const musicButton=$('musicToggle'),musicAudio=$('bgMusic');
  let musicOn=localStorage.getItem('pz_music')!=='off';
+ let musicFadeFrame=0;
  function updateMusicButton(){musicButton.classList.toggle('off',!musicOn);musicButton.textContent=musicOn?'♫':'♪';musicButton.setAttribute('aria-label',musicOn?'Выключить музыку':'Включить музыку');musicButton.title=musicOn?'Музыка включена':'Музыка выключена'}
+ function fadeMusicIn(){
+  cancelAnimationFrame(musicFadeFrame);
+  const startedAt=performance.now(),duration=2800,target=.34;
+  musicAudio.volume=0;
+  const step=now=>{
+   const progress=Math.min(1,(now-startedAt)/duration);
+   musicAudio.volume=target*(progress*progress*(3-2*progress));
+   if(progress<1&&musicOn)musicFadeFrame=requestAnimationFrame(step);
+  };
+  musicFadeFrame=requestAnimationFrame(step);
+ }
  async function startMusic(){
   if(!musicOn||!musicAudio)return;
-  try{musicAudio.volume=.34;await musicAudio.play()}catch(e){musicStarted=false}
+  if(!musicAudio.paused&&!musicAudio.ended)return;
+  try{
+   musicAudio.volume=0;
+   await musicAudio.play();
+   fadeMusicIn();
+  }catch(e){/* iOS/Telegram may require a user gesture; retry on first interaction */}
+ }
+ function retryMusicOnFirstInteraction(){
+  const retry=event=>{
+   if(event&&event.target&&event.target.closest&&event.target.closest('#musicToggle'))return;
+   document.removeEventListener('pointerdown',retry,true);
+   document.removeEventListener('touchstart',retry,true);
+   document.removeEventListener('keydown',retry,true);
+   startMusic();
+  };
+  document.addEventListener('pointerdown',retry,true);
+  document.addEventListener('touchstart',retry,true);
+  document.addEventListener('keydown',retry,true);
  }
  musicButton.onclick=async()=>{
   musicOn=!musicOn;localStorage.setItem('pz_music',musicOn?'on':'off');updateMusicButton();
-  if(musicOn)await startMusic();else musicAudio.pause();
+  if(musicOn){await startMusic()}else{cancelAnimationFrame(musicFadeFrame);musicAudio.pause();musicAudio.volume=0}
  };
  musicAudio.addEventListener('ended',()=>{musicAudio.currentTime=0;if(musicOn)startMusic()});
  updateMusicButton();
+ // Try to start as soon as the mini app opens; if autoplay is blocked, start on the first user gesture.
+ if(musicOn){startMusic();retryMusicOnFirstInteraction()}
 
  function countdown(){const target=new Date('2026-12-16T18:00:00+05:00').getTime(),d=Math.max(0,target-Date.now()),days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000),dd=String(days).padStart(2,'0'),hh=String(h).padStart(2,'0'),mm=String(m).padStart(2,'0'),ss=String(s).padStart(2,'0');$('cd-days').textContent=dd;$('cd-hours').textContent=hh;$('cd-minutes').textContent=mm;$('cd-seconds').textContent=ss;$('tdays').textContent=dd;$('thours').textContent=hh;$('tmins').textContent=mm;$('tsecs').textContent=ss}
 
