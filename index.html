@@ -29,7 +29,8 @@
 </style>
 <script>
 (()=>{let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById('bootLoader');if(el){el.classList.add('is-hidden');setTimeout(()=>el.remove(),650)}};window.addEventListener('load',()=>{const img=new Image();img.src='assets/rudny-intro-approved.webp?v=10';const ready=img.decode?img.decode().catch(()=>{}):Promise.resolve();Promise.allSettled([ready,document.fonts?.ready||Promise.resolve()]).then(()=>setTimeout(hide,450))});setTimeout(hide,18000)})();
-</script>\n<style>
+</script>
+<style>
 @import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Press+Start+2P&display=swap');
 :root{--ink:#fff1d2;--pink:#ff5b9d;--cyan:#5de8df;--gold:#ffd477}
 *{box-sizing:border-box}
@@ -86,7 +87,8 @@ input[type=range]{width:100%;accent-color:var(--pink)}.rangeval{font-family:'Pre
 @keyframes questionReveal{from{opacity:0;transform:translateY(17px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes softReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.snowTransitionLayer,.qcard,.qtop,.progress,.qnav,.qfooter{transition:none!important;animation:none!important}#questionnaire.is-entering .qcard,#questionnaire.is-entering .qtop,#questionnaire.is-entering .progress,#questionnaire.is-entering .qnav,#questionnaire.is-entering .qfooter{animation:none!important}}
-</style></head><body>\n<div id="bootLoader" role="status" aria-live="polite"><div class="boot-mark">ПЕРЕЗАГРУЗКА<br>THAILAND 2026</div><div class="beer-stage" aria-hidden="true"><div class="beer-pour"></div><div class="beer-splash">✦</div><div class="beer-mug"><div class="beer-liquid"><i class="beer-bubble"></i><i class="beer-bubble"></i><i class="beer-bubble"></i><div class="beer-foam"></div></div></div></div><div class="boot-caption">Наливаем отпуск…</div><div class="boot-caption">Не торопись. Пена ещё не осела 🍺</div></div>
+</style></head><body>
+<div id="bootLoader" role="status" aria-live="polite"><div class="boot-mark">ПЕРЕЗАГРУЗКА<br>THAILAND 2026</div><div class="beer-stage" aria-hidden="true"><div class="beer-pour"></div><div class="beer-splash">✦</div><div class="beer-mug"><div class="beer-liquid"><i class="beer-bubble"></i><i class="beer-bubble"></i><i class="beer-bubble"></i><div class="beer-foam"></div></div></div></div><div class="boot-caption">Наливаем отпуск…</div><div class="boot-caption">Не торопись. Пена ещё не осела 🍺</div></div>
 <button class="music-toggle" id="musicToggle" type="button" aria-label="Включить музыку" title="Музыка">♫</button>
 <audio id="bgMusic" preload="none" loop playsinline><source src="assets/abydos_music-lounge-retro-wave-186444%202.mp3" type="audio/mpeg"></audio>
 <section class="screen active" id="intro">
